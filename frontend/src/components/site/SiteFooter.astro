@@ -1,10 +1,12 @@
 ---
 /**
- * Site footer (every portfolio page). Three columns ≥ 780px: pitch + CTA,
- * navigation, contacts. Bottom row: copyright · stack · language switch.
+ * Site footer (every portfolio page). Four columns ≥ 1000px (two rows of two
+ * from 780px): pitch + CTA, navigation, service pages, contacts. Bottom row: copyright · stack · language switch.
  */
 import { SITE, whatsappUrl } from '../../data/site';
-import { LANG_TAG, LOCALE_NAME, PRIVACY_PATH, fmt, localeOf, localePath, otherLocales, switchPath, useT } from '../../i18n';
+import { SERVICES } from '../../data/services';
+import { servicePages } from '../../data/servicePages';
+import { LANG_TAG, LOCALE_NAME, PRIVACY_PATH, fmt, localeOf, localePath, otherLocales, pick, switchPath, useT } from '../../i18n';
 
 const locale = localeOf(Astro);
 const t = useT(locale);
@@ -21,6 +23,11 @@ const nav = [
 	{ href: localePath(locale, '/about'), label: t.nav.about },
 	{ href: privacyHref, label: t.nav.privacy },
 ];
+// Service pages, named like their card on the home page.
+const services = servicePages.map((p) => ({
+	href: localePath(locale, `/servicos/${p.slug}`),
+	label: pick(SERVICES.find((sv) => sv.id === p.serviceId)?.title ?? p.name, locale),
+}));
 ---
 
 <footer class='site-footer'>
@@ -38,6 +45,19 @@ const nav = [
 				<span class='eyebrow'>{t.footer.navTitle}</span>
 				<ul>
 					{nav.map((item) => (
+						<li>
+							<a href={item.href}>
+								<span class='link-underline'>{item.label}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+
+			<nav class='col' aria-label={t.nav.services}>
+				<span class='eyebrow'>{t.nav.services}</span>
+				<ul>
+					{services.map((item) => (
 						<li>
 							<a href={item.href}>
 								<span class='link-underline'>{item.label}</span>
@@ -134,8 +154,13 @@ const nav = [
 	}
 	@media (min-width: 780px) {
 		.cols {
-			grid-template-columns: 1.6fr 1fr 1.2fr;
-			gap: 48px;
+			grid-template-columns: 1.4fr 1fr;
+			gap: 40px 48px;
+		}
+	}
+	@media (min-width: 1000px) {
+		.cols {
+			grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
 		}
 	}
 	.col .eyebrow {

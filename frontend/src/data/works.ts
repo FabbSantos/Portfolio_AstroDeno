@@ -48,6 +48,8 @@ export interface Work {
 	year?: string;
 	tags: string[];
 	image?: ImageMetadata;
+	/** Id in SERVICES of the service this work shows; the card links to that service's page. */
+	service?: string;
 	/** Public packages anyone can install. Listed as links on /work, above the main action. */
 	packages?: { registry: 'npm' | 'nuget'; name: string; href: string }[];
 }
@@ -56,6 +58,7 @@ export const WORKS: Work[] = [
 	// ===== Flagships =====
 	{
 		id: 'pulsar',
+		service: 'system',
 		title: 'Pulsar',
 		kind: 'flagship',
 		status: 'live',
@@ -77,6 +80,7 @@ export const WORKS: Work[] = [
 	},
 	{
 		id: 'quasar',
+		service: 'system',
 		title: 'Quasar',
 		kind: 'flagship',
 		status: 'live',
@@ -98,6 +102,7 @@ export const WORKS: Work[] = [
 	// ===== Client work (cases) =====
 	{
 		id: 'nexus-comunicacao',
+		service: 'system',
 		title: 'Nexus Comunicação',
 		kind: 'client',
 		status: 'live',

@@ -10,6 +10,8 @@ import TopBar from '../components/site/TopBar.astro';
 import SiteFooter from '../components/site/SiteFooter.astro';
 import { SITE, whatsappUrl } from '../data/site';
 import { cases, flagships, lab, type Work } from '../data/works';
+import { SERVICES } from '../data/services';
+import { servicePages } from '../data/servicePages';
 import { fmt, localeOf, localePath, pick, useT } from '../i18n';
 
 const locale = localeOf(Astro);
@@ -24,6 +26,12 @@ const contactHref = localePath(locale, '/#contato');
 const wa = whatsappUrl(locale);
 // Query before the hash: `/#contato?assunto=…` neither scrolls to #contato nor reaches location.search.
 const accessHref = (id: string) => localePath(locale, `/?assunto=acesso-${id}#contato`);
+// A work tied to a service that has its own page links to it, named like the home card.
+const serviceLink = (id?: string) => {
+	const page = id ? servicePages.find((p) => p.serviceId === id) : undefined;
+	const service = SERVICES.find((sv) => sv.id === id);
+	return page && service ? { href: localePath(locale, `/servicos/${page.slug}`), label: pick(service.title, locale) } : undefined;
+};
 const statusLabel = (s: Work['status']) => t.common[s];
 
 const eyebrow = fmt(w.hero.eyebrow, { from: SITE.since, to: new Date().getFullYear() });
@@ -128,6 +136,11 @@ const groups = [
 										) : (
 											<a href={accessHref(item.id)} class='btn-link'>
 												{t.common.requestAccess}
+											</a>
+										)}
+										{serviceLink(item.service) && (
+											<a href={serviceLink(item.service)!.href} class='btn-link'>
+												{serviceLink(item.service)!.label}
 											</a>
 										)}
 									</div>
@@ -390,7 +403,9 @@ const groups = [
 		margin-top: auto;
 		padding-top: 6px;
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
+		gap: 0 24px;
 		min-height: 44px;
 	}
 	.action .btn-link,
