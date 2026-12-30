@@ -284,6 +284,16 @@ const proof = fmt(t.hero.proof, {
 		}
 	}
 
+	/* Wide screens: tighter buttons so the three sit on one row. */
+	@media (min-width: 1280px) {
+		.hero-actions {
+			gap: 8px;
+		}
+		.hero-actions .btn {
+			padding-inline: 18px;
+			white-space: nowrap;
+		}
+	}
 	@media (max-width: 1024px) {
 		.hero-stage {
 			grid-template-columns: minmax(0, 1fr);
@@ -319,6 +329,10 @@ const proof = fmt(t.hero.proof, {
 		}
 		.hero-actions .btn {
 			flex: 1 1 100%;
+		}
+		/* The numbers band right below says the same on a phone. */
+		.hero-proof {
+			display: none;
 		}
 	}
 

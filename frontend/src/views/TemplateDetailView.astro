@@ -13,8 +13,8 @@ import TemplateCard from '../components/templates/TemplateCard.astro';
 import PhoneFrame from '../components/templates/PhoneFrame.astro';
 import ScoreGauge from '../components/templates/ScoreGauge.astro';
 import { lighthouse, scoresFor } from '../data/lighthouse';
-import { SITE, whatsappUrl } from '../data/site';
-import { demoPath, examplePath, formatBRL, fullName, promoOn, promoPrice, promoUntilLabel, templates, type TemplateMeta } from '../data/templates';
+import { PERSON_ID, SITE, whatsappUrl } from '../data/site';
+import { TEMPLATE_PROMO, demoPath, examplePath, formatBRL, fullName, promoOn, promoPrice, promoUntilLabel, templates, type TemplateMeta } from '../data/templates';
 import { LANG_TAG, fmt, localeOf, localePath, pick, useT } from '../i18n';
 
 interface Props {
@@ -56,6 +56,33 @@ const examples = tpl.examples.map((e) => ({ key: e.key, label: pick(e.label, loc
 const wantHref = localePath(locale, `/?template=${tpl.slug}#contato`);
 const wa = whatsappUrl(locale, fmt(t.templates.cta.whatsappDetail, { name }));
 
+// Templates with a price are a product with an offer. "Sob consulta" ones have no
+// price to state, and a Product without an offer is invalid for rich results.
+const pageUrl = new URL(localePath(locale, `/templates/${tpl.slug}`), SITE.url).href;
+const price = full === undefined ? undefined : promo ? promoPrice(full) : full;
+const structuredData =
+	price === undefined
+		? []
+		: [
+				{
+					'@context': 'https://schema.org',
+					'@type': 'Product',
+					name,
+					description,
+					url: pageUrl,
+					brand: { '@id': PERSON_ID },
+					offers: {
+						'@type': 'Offer',
+						url: pageUrl,
+						priceCurrency: 'BRL',
+						price,
+						...(promo ? { priceValidUntil: TEMPLATE_PROMO.until } : {}),
+						availability: 'https://schema.org/InStock',
+						seller: { '@id': PERSON_ID },
+					},
+				},
+			];
+
 const scores = scoresFor(tpl.slug);
 const sc = t.templates.detail.scores;
 const gauges = scores
@@ -74,7 +101,7 @@ const scoresNote = fmt(sc.note, { version: lighthouse.lighthouse, runs: lighthou
 const relatedCols = others.length % 2 === 0 ? 2 : 3;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} structuredData={structuredData}>
 	<TopBar active='templates' />
 
 	<main id='main-content'>

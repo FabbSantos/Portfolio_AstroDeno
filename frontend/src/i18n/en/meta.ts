@@ -9,12 +9,12 @@ export const meta: Shape<typeof ptShape> = {
 			'Senior software engineer in Rio de Janeiro. Landing pages that generate leads, web systems that hold up under load and AI inside your product. Templates live in 3 to 5 days.',
 	},
 	about: {
-		title: 'About · Fabrício Bahiense',
+		title: 'About · Fabrício Bahiense, senior software engineer',
 		description:
 			'Senior software engineer since 2018: from PHP to React, Vue, Astro, Node and C# on AWS. Tech Lead of Nexus’ multichannel platform. How I work and availability.',
 	},
 	work: {
-		title: 'Work · Fabrício Bahiense',
+		title: 'Work · Fabrício Bahiense, senior software engineer',
 		description:
 			'Cases that shipped to production: multichannel platform (SMS, WhatsApp, RCS), real-estate launch sites for Conx and Passareli, own products Pulsar and Quasar.',
 	},
