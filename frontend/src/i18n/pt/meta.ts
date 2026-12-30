@@ -7,12 +7,12 @@ export const meta = {
 			'Engenheiro de software sênior no Rio. Landing page que gera lead, sistema web que aguenta volume e IA dentro do seu produto. Templates prontos em 3 a 5 dias.',
 	},
 	about: {
-		title: 'Sobre · Fabrício Bahiense',
+		title: 'Sobre · Fabrício Bahiense, engenheiro de software sênior',
 		description:
 			'Engenheiro de software sênior desde 2018: de PHP a React, Vue, Astro, Node e C# na AWS. Tech Lead da plataforma multicanal da Nexus. Como eu trabalho e disponibilidade.',
 	},
 	work: {
-		title: 'Trabalhos · Fabrício Bahiense',
+		title: 'Trabalhos · Fabrício Bahiense, engenheiro de software sênior',
 		description:
 			'Cases que entraram em produção: plataforma multicanal (SMS, WhatsApp, RCS), sites de lançamento imobiliário pra Conx e Passareli, produtos próprios Pulsar e Quasar.',
 	},

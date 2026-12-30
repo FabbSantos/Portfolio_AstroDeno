@@ -16,6 +16,7 @@ import LangRedirect from '../components/site/LangRedirect.astro';
 import UmamiLoader from '../components/site/UmamiLoader.astro';
 import WhatsAppFab from '../components/site/WhatsAppFab.astro';
 import { PERSON_ID, SITE, whatsappUrl } from '../data/site';
+import { clampDescription } from '../data/seo';
 import { servicePages } from '../data/servicePages';
 import { TEMPLATE_PROMO, fullName, promoOn, promoPrice, templates } from '../data/templates';
 import { LOCALES, LANG_TAG, OG_LOCALE, localeOf, localePath, pick, stripLocale, useT } from '../i18n';
@@ -35,7 +36,9 @@ interface Props {
 	whatsappMessage?: string;
 }
 
-const { title, description, noindex = false, ogImage = '/og.png', ogType = 'website', structuredData = [], whatsappMessage } = Astro.props;
+const { title, description: fullDescription, noindex = false, ogImage = '/og.png', ogType = 'website', structuredData = [], whatsappMessage } = Astro.props;
+// Search results cut at about 160 characters: the tags carry the sentences that fit.
+const description = clampDescription(fullDescription);
 const locale = localeOf(Astro);
 const t = useT(locale);
 const path = stripLocale(Astro.url.pathname);
@@ -93,6 +96,16 @@ const jsonLd = {
 		}),
 	})),
 );
+// The site itself, published by the person above.
+const webSiteLd = {
+	'@context': 'https://schema.org',
+	'@type': 'WebSite',
+	'@id': `${SITE.url}/#website`,
+	url: site.href,
+	name: SITE.name,
+	inLanguage: ['pt-BR', 'en', 'es'],
+	publisher: { '@id': PERSON_ID },
+};
 // `<` escaped so no string can ever close the script tag.
 const ldJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
@@ -176,6 +189,7 @@ const ldJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 		<GoogleAdsTag />
 
 		<script type='application/ld+json' is:inline set:html={ldJson(jsonLd)} />
+		<script type='application/ld+json' is:inline set:html={ldJson(webSiteLd)} />
 		{structuredData.map((block) => <script type='application/ld+json' is:inline set:html={ldJson(block)} />)}
 	</head>
 

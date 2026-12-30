@@ -205,7 +205,16 @@ const sentHref = localePath(locale, '/orcamento-enviado');
 	</div>
 
 	<script is:inline type='application/json' id='contact-i18n' set:html={clientJson} />
-	{turnstileKey && <script is:inline async defer src='https://challenges.cloudflare.com/turnstile/v0/api.js'></script>}
+	{
+		/* Turnstile weighs about 1.5 MB with its challenge. It loads when the form is about
+		   to come on screen (or gets focus), not with the page; the widget renders itself then. */
+		turnstileKey && (
+			<script
+				is:inline
+				set:html={`(function(){var el=document.querySelector('.cf-turnstile');if(!el)return;var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js';s.async=true;document.head.appendChild(s);}var form=el.closest('form');if(form)form.addEventListener('focusin',load,{once:true});if(!('IntersectionObserver' in window)){load();return;}var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)if(es[i].isIntersecting){io.disconnect();load();return;}},{rootMargin:'800px 0px'});io.observe(form||el);})();`}
+			/>
+		)
+	}
 </section>
 
 <style>

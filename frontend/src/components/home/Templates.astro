@@ -16,6 +16,8 @@ const locale = localeOf(Astro);
 const t = useT(locale);
 
 const n = templates.length;
+// Templates with a public price come first: on a phone the scroller shows one card at a time.
+const ordered = [...templates].sort((a, b) => Number(b.priceFrom !== undefined) - Number(a.priceFrom !== undefined));
 const nWord = t.templates.numberWords[n] ?? String(n);
 const NWord = nWord.charAt(0).toUpperCase() + nWord.slice(1);
 const lead = fmt(t.templates.band.lead, {
@@ -68,7 +70,7 @@ const scoreLine = minScore >= 90 ? fmt(t.templates.band.scoreLine, { min: minSco
 
 		<ul class='scroller' id='tpl-scroller' role='list' aria-label={t.templates.band.listLabel}>
 			{
-				templates.map((tpl, i) => (
+				ordered.map((tpl, i) => (
 					<li class:list={['tpl-item', 'reveal', i > 0 && `d${Math.min(i, 3)}`, i === 0 && n % 2 === 1 && 'is-wide']}>
 						<TemplateCard tpl={tpl} locale={locale} heading='h3' wide={i === 0 && n % 2 === 1} />
 					</li>

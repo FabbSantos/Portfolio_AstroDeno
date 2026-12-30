@@ -18,7 +18,7 @@
  */
 import { Image } from 'astro:assets';
 import { featured } from '../../data/featured';
-import { fmt, localeOf, localePath, pick, useT } from '../../i18n';
+import { localeOf, localePath, pick, useT } from '../../i18n';
 
 const locale = localeOf(Astro);
 const t = useT(locale);
@@ -48,7 +48,6 @@ const cols = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 
 											target={external && copy === 0 ? '_blank' : undefined}
 											rel={external && copy === 0 ? 'noopener' : undefined}
 											aria-hidden={copy === 1 ? 'true' : undefined}
-											aria-label={href && copy === 0 ? fmt(t.hero.showcase.open, { title: p.title }) : undefined}
 										>
 											<span class='fcard-shot'>
 												<Image
